@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Salons | A one-day AI class for salon owners in Calgary</title>
+<meta name="description" content="Make more money. Save more time. Run a smarter salon. Smart Salons is a one-day class in Calgary where salon owners build an AI assistant for their own salon.">
+<link rel="canonical" href="https://smartsalons.ca/">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="touch-icon.png?v=2">
+<meta name="theme-color" content="#CFD6C4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Salons">
+<meta property="og:title" content="Smart Salons | One day. Hours back every week.">
+<meta property="og:description" content="A one-day class where salon owners build an AI assistant for their own salon.">
+<meta property="og:url" content="https://smartsalons.ca/">
+<meta property="og:image" content="https://smartsalons.ca/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* Smart Salons. Look taken from the pitch deck: earthy fields, serif headings, dark green text, army green and tan. */
+:root {
+  --cream: #FAF7F0; --paper: #FFFDF7;
+  --sage: #CFD6C4; --clay: #DDCCAA; --slate: #C9D6DA; --wheat: #EFE3C4; --tan: #E7DFC9; --olive: #D3D6BC;
+  --sand: #D4B98C; --army: #4F5837; --deep: #3B4429;
+  --ink: #26302A; --text: #414A44; --light: #F7F1E3;
+  --serif: 'Fraunces', Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--cream); color: var(--text); font: 17px/1.55 'Poppins', Arial, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, .serif, .mark { font-family: var(--serif); font-variation-settings: 'SOFT' 0, 'WONK' 0; }
+h1, h2, h3 { font-weight: 500; color: var(--ink); text-wrap: balance; }
+h1 { font-size: clamp(64px, 10.5vw, 152px); line-height: .92; letter-spacing: -.02em; }
+h2 { font-size: clamp(36px, 4.8vw, 64px); line-height: 1.08; letter-spacing: -.012em; margin-bottom: clamp(24px, 3vw, 40px); max-width: 18ch; }
+h3 { font-size: 27px; line-height: 1.2; margin-bottom: 10px; }
+em { color: var(--army); font-style: italic; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--army); outline-offset: 3px; }
+.deep :focus-visible { outline-color: var(--sand); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 20; background: var(--paper); padding: 10px 16px; border-radius: 20px; }
+.in { max-width: 1240px; margin: 0 auto; }
+.band { padding: clamp(64px, 8vw, 112px) max(5vw, 20px); }
+.sage { background: var(--sage); } .clay { background: var(--clay); } .slate { background: var(--slate); }
+.wheat { background: var(--wheat); } .tan { background: var(--tan); } .olive { background: var(--olive); } .cream { background: var(--cream); }
+.deep { background: var(--deep); color: var(--light); }
+.deep h2 { color: var(--light); } .deep em { color: var(--sand); }
+.lead { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; max-width: 58ch; }
+.serif { font-style: italic; font-size: clamp(22px, 2vw, 27px); line-height: 1.32; color: var(--ink); }
+.note { margin-top: 28px; max-width: 72ch; }
+.label { font-weight: 600; color: var(--army); margin-bottom: 10px; }
+[hidden] { display: none !important; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 12px 30px; border-radius: 60px; background: var(--army); color: var(--light); font-weight: 600; text-decoration: none; transition: background .2s, transform .2s; }
+.btn:hover { background: var(--deep); transform: translateY(-2px); }
+.deep .btn { background: var(--light); color: var(--deep); }
+.deep .btn:hover { background: var(--sand); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--sage); padding: 10px max(5vw, 20px); }
+.nav .in { display: flex; align-items: center; gap: 30px; }
+.mark { font-style: italic; font-size: 26px; color: var(--army); text-decoration: none; white-space: nowrap; margin-right: auto; }
+.nav a:not(.mark):not(.btn) { text-decoration: none; font-weight: 500; font-size: 16px; padding: 10px 0; }
+.nav a:not(.mark):not(.btn):hover { color: var(--army); text-decoration: underline; text-underline-offset: 5px; }
+.nav .btn { min-height: 44px; padding: 8px 22px; font-size: 16px; white-space: nowrap; }
+
+/* hero */
+.hero { padding-top: clamp(24px, 4vw, 56px); padding-bottom: clamp(56px, 7vw, 96px); }
+.hero .in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); }
+.hero .label { font-size: 18px; margin-bottom: 22px; }
+.tag { font-family: var(--serif); font-variation-settings: 'SOFT' 0, 'WONK' 0; font-style: italic; font-size: clamp(25px, 3vw, 42px); line-height: 1.2; color: var(--army); margin: 28px 0 22px; text-wrap: balance; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+.plaque { justify-self: end; width: 100%; max-width: 420px; aspect-ratio: 1; display: grid; place-content: center; background: var(--army); color: var(--light); border-radius: 28px; font-family: var(--serif); font-variation-settings: 'SOFT' 0, 'WONK' 0; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.25; }
+
+/* hats */
+.hats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.hats .serif { margin-top: 24px; }
+.pills { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill { font: 500 18px/1.3 'Poppins', Arial, sans-serif; color: var(--ink); border: 0; border-radius: 60px; padding: 12px 24px; min-height: 48px; cursor: pointer; transition: transform .2s, opacity .2s; }
+.pill:hover { transform: translateY(-2px); }
+.pill[aria-pressed=true] { background: var(--army); color: var(--light); text-decoration: line-through; text-decoration-thickness: 2px; }
+.pill.keep { background: none; color: var(--army); box-shadow: inset 0 0 0 2px var(--army); cursor: default; display: inline-flex; align-items: center; }
+.pill.keep:hover { transform: none; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; min-height: 52px; }
+.pick p { flex: 1 1 260px; font-weight: 500; color: var(--ink); }
+
+/* cards */
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.card { background: var(--paper); border-radius: 28px; padding: clamp(26px, 2.6vw, 38px); }
+.card .serif { margin-bottom: 18px; }
+.card.sage { background: var(--sage); } .card.clay { background: var(--clay); } .card.slate { background: var(--slate); }
+.card.wheat { background: var(--wheat); } .card.tan { background: var(--tan); } .card.olive { background: var(--olive); }
+.price { font-family: var(--serif); font-variation-settings: 'SOFT' 0, 'WONK' 0; font-weight: 500; font-size: clamp(50px, 5vw, 68px); line-height: 1.1; color: var(--army); }
+.unit { margin-bottom: 14px; }
+
+/* the day */
+.day li { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 28px; align-items: baseline; padding: 18px 0; border-top: 1px solid rgba(65,74,68, .28); }
+.day li:last-child { border-bottom: 1px solid rgba(65,74,68, .28); }
+.day time { font-family: var(--serif); font-size: 28px; font-weight: 500; color: var(--army); white-space: nowrap; }
+.day h3 { margin: 0; font-size: 24px; }
+
+/* questions */
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(24px, 5vw, 72px); }
+details { border-top: 1px solid rgba(65,74,68, .28); }
+details:last-child { border-bottom: 1px solid rgba(65,74,68, .28); }
+summary { font-family: var(--serif); font-variation-settings: 'SOFT' 0, 'WONK' 0; font-size: 24px; font-weight: 500; color: var(--ink); padding: 18px 40px 18px 0; cursor: pointer; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; position: absolute; right: 8px; top: 14px; font-size: 30px; line-height: 1.2; color: var(--army); }
+details[open] summary::after { content: '\2212'; }
+details p { padding: 0 40px 22px 0; max-width: 66ch; }
+
+/* close */
+.close h2 { font-size: clamp(42px, 6vw, 84px); margin-bottom: 28px; max-width: 14ch; }
+footer { background: var(--deep); color: var(--light); padding: 0 max(5vw, 20px) 40px; }
+footer .in { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; border-top: 1px solid rgba(247, 241, 227, .25); padding-top: 28px; font-size: 16px; }
+footer .mark { color: var(--sand); }
+footer a:not(.mark) { padding: 8px 0; }
+
+@media (max-width: 1000px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav a:not(.mark):not(.btn) { display: none; } }
+@media (max-width: 820px) { .g3 { grid-template-columns: minmax(0, 1fr); } .hats, .faq { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero .in, .g2, .g4 { grid-template-columns: minmax(0, 1fr); }
+  .plaque { justify-self: start; aspect-ratio: auto; max-width: none; padding: 36px 28px; place-content: start; }
+  .hero .label { margin-bottom: 14px; } .tag { margin: 18px 0 16px; } .cta { margin-top: 24px; }
+  .day li { grid-template-columns: 78px minmax(0, 1fr); }
+  .day time { font-size: 24px; } .day p { grid-column: 2; }
+  .pill { font-size: 16px; padding: 10px 18px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav"><nav class="in" aria-label="Main">
+  <a class="mark" href="#top">smart salons</a>
+  <a href="#covers">What it covers</a>
+  <a href="#day">The day</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#who">Who teaches it</a>
+  <a class="btn" href="#pilot">Join the pilot</a>
+</nav></header>
+
+<main id="main">
+<section class="band sage hero" id="top"><div class="in">
+  <div>
+    <p class="label">A one-day class for salon owners</p>
+    <h1>Smart Salons</h1>
+    <p class="tag">Make more money. Save more time. Run a smarter salon.</p>
+    <p class="lead">Bring your laptop. Leave with an AI assistant set up for your own salon, ready for the jobs you do after closing.</p>
+    <div class="cta"><a class="btn" href="#pilot">Join the Calgary pilot</a><a href="#covers">See what it covers</a></div>
+  </div>
+  <p class="plaque">One day.<br>Hours back<br>every week.</p>
+</div></section>
+
+<section class="band cream" id="hats"><div class="in">
+  <h2>As hairstylists, we wear <em>so many hats.</em></h2>
+  <div class="hats">
+    <div>
+      <p class="lead">It is not enough to be great behind the chair. We are also customer service, social media and the front desk. We answer the emails, run payroll, count inventory, film the videos and chase the rebookings.</p>
+      <p class="serif">And we do all of it while we are folding foils, painting a balayage and cutting bangs.</p>
+    </div>
+    <div>
+      <p class="label" id="pickl">Which three would you take off first?</p>
+      <div class="pills" id="pills" role="group" aria-labelledby="pickl"></div>
+      <div class="pick"><p id="picked" aria-live="polite">Tap the jobs you are tired of doing.</p><a class="btn" id="send" hidden>Send us your three</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band clay"><div class="in">
+  <h2>One day. Laptop in, <em>AI assistant out.</em></h2>
+  <div class="g3">
+    <div class="card"><h3>Who it is for</h3><p>Independent salon owners with 1 to 15 chairs, behind the chair all day and doing the admin at night.</p></div>
+    <div class="card"><h3>How it runs</h3><p>One day, in person, 25 seats. Every block ends with something built on your own laptop.</p></div>
+    <div class="card"><h3>What you leave with</h3><p>A working AI assistant for your salon, a library of ready-to-use workflows and a printed 30&#8209;day plan.</p></div>
+  </div>
+</div></section>
+
+<section class="band cream" id="covers"><div class="in">
+  <h2>The whole list, <em>off your plate.</em></h2>
+  <div class="g3">
+    <div class="card sage"><h3>Front desk</h3><p>Confirmations and reminders, phone and voicemail scripts, and answers to the emails and DMs that pile up.</p></div>
+    <div class="card clay"><h3>Client files</h3><p>Notes by voice, colour formulas, cutting notes and the personal details worth remembering.</p></div>
+    <div class="card slate"><h3>Stock and retail</h3><p>A shelf photo becomes a stock count, a reorder list and an email to your rep.</p></div>
+    <div class="card wheat"><h3>Team</h3><p>Recruiting posts, stylist outreach, schedules, training scripts and the damn cleaning list.</p></div>
+    <div class="card tan"><h3>Money</h3><p>Where you are losing money, where you are most profitable, and whether your prices are right.</p></div>
+    <div class="card olive"><h3>Brand and growth</h3><p>Your niche, your brand, a month of posts, review replies and win-back messages.</p></div>
+  </div>
+  <p class="note">It works alongside the booking and point-of-sale system you already use.</p>
+</div></section>
+
+<section class="band sage"><div class="in">
+  <h2>Real salon life, <em>handled.</em></h2>
+  <div class="g3">
+    <div class="card"><p class="label">The client file</p><p class="serif">“What did I do last time?”</p><p>Say the formula, the cutting notes and the Vegas trip out loud while you mix colour. Your assistant writes it up and drafts the follow-up text.</p></div>
+    <div class="card"><p class="label">The 10 p.m. text</p><p class="serif">“What hairspray did you use on my hair? It smelled so good.”</p><p>Send a link to your own online store. The client buys from you, not from the brand’s website.</p></div>
+    <div class="card"><p class="label">The cleaning list</p><p class="serif">Who wrote it? You did. At midnight.</p><p>Build your systems and the first chapter of your staff handbook in an afternoon.</p></div>
+  </div>
+</div></section>
+
+<section class="band wheat" id="day"><div class="in">
+  <h2>9:30 to 4:30, and <em>every hour builds something.</em></h2>
+  <ol class="day">
+    <li><time>9:30</time><h3>Where your week goes</h3><p>An audit of your admin hours, and the three jobs to hand off first.</p></li>
+    <li><time>10:00</time><h3>Meet your salon’s assistant</h3><p>An assistant that knows your menu, prices, policies and voice.</p></li>
+    <li><time>11:00</time><h3>Inventory in seconds</h3><p>Shelf photo to stock count, reorder list and supplier email.</p></li>
+    <li><time>12:00</time><h3>Lunch</h3><p>On us.</p></li>
+    <li><time>12:45</time><h3>Getting and keeping clients</h3><p>A niche, a month of posts, review replies and win-back messages.</p></li>
+    <li><time>2:00</time><h3>Team and training</h3><p>A recruiting post, an onboarding checklist and a handbook chapter.</p></li>
+    <li><time>3:00</time><h3>Money and admin</h3><p>Which services make money, a pricing check and commissions.</p></li>
+    <li><time>3:45</time><h3>Your 30&#8209;day plan</h3><p>Three workflows to switch on, and how to protect client privacy.</p></li>
+  </ol>
+</div></section>
+
+<section class="band cream" id="pricing"><div class="in">
+  <h2>Start with <em>one day.</em></h2>
+  <div class="g4">
+    <div class="card sage"><h3>The class</h3><p class="price">$500</p><p class="unit">a seat</p><p>One day, in person, with lunch and a printed workbook. A second seat from your salon is $200.</p></div>
+    <div class="card clay"><h3>Setup</h3><p class="price">$1,500</p><p class="unit">one time</p><p>We set it up with you over 30 days, on your real data, with two check-in calls.</p></div>
+    <div class="card slate"><h3>The Club</h3><p class="price">$99</p><p class="unit">a month</p><p>A monthly live call, new workflows as the tools change and a line for your questions.</p></div>
+    <div class="card wheat"><h3>Team day</h3><p class="price">$1,800</p><p class="unit">a half day</p><p>We come to your salon and train the whole team on the workflows.</p></div>
+  </div>
+  <p class="note">Prices in Canadian dollars.</p>
+</div></section>
+
+<section class="band slate" id="who"><div class="in">
+  <h2>The salon side and <em>the AI side.</em></h2>
+  <div class="g2">
+    <div class="card"><p class="label">The salon side</p><h3>Michele Smit</h3><p>Fifteen years in the industry. A working stylist and educator who teaches stylist classes for PONY, and uses these tools in her own business every day.</p></div>
+    <div class="card"><p class="label">The AI side</p><h3>Jonathan Munan</h3><p>AI automation consultant at Simplify AI. He set up and led the data automation team at Olympia Financial Group and has built AI automations for agents at CIR Realty.</p></div>
+  </div>
+</div></section>
+
+<section class="band cream" id="questions"><div class="in faq">
+  <h2>Good <em>questions.</em></h2>
+  <div>
+    <details open><summary>Do I need to be good with computers?</summary><p>No. If you can send a text, you can do this. You talk to it in plain language, and we build everything together, one step at a time.</p></details>
+    <details><summary>What do I bring?</summary><p>A laptop, your phone, your product list, a month of sales and your service menu with prices. Before the day, set up Claude Pro, which is about US$20 a month. The class is taught using Claude.</p></details>
+    <details><summary>Is my clients’ information safe?</summary><p>We teach privacy all day: what to keep, what to tell clients, and what never goes into an AI tool. Your passwords stay yours. You only type them into each service’s own sign-in screen.</p></details>
+    <details><summary>Will it do my payroll and taxes?</summary><p>It helps you prepare and check them. Your payroll software or accountant still files.</p></details>
+    <details><summary>Do I have to change my booking system?</summary><p>No. Keep what you have. What can connect depends on the system, and we will show you what works with yours.</p></details>
+  </div>
+</div></section>
+
+<section class="band deep close" id="pilot"><div class="in">
+  <div>
+    <h2>The business side of the chair, <em>handled.</em></h2>
+    <p class="lead">We are setting up three Calgary salons for free in January and February 2027, in exchange for honest feedback. The first class follows in March.</p>
+    <div class="cta"><a class="btn" id="join" href="mailto:hello@jonathanmunan.com?subject=Smart%20Salons%20pilot">Join the pilot</a><a href="mailto:hello@jonathanmunan.com?subject=Smart%20Salons">hello@jonathanmunan.com</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in"><a class="mark" href="#top">smart salons</a><span>A <a href="https://simplifyai.consulting/">Simplify AI</a> class</span><span>Calgary, Alberta</span><span>© 2026 Simplify AI</span></div></footer>
+
+<script>
+{
+  const hats = ['Customer service','Social media','Front desk','Emails','Payroll','Admin','New clients','Rebooking','Inventory','Ordering','Pricing','Filming','Editing','Client notes'];
+  const tones = ['sage','clay','slate','wheat','olive'];
+  const box = document.getElementById('pills'), msg = document.getElementById('picked'), send = document.getElementById('send');
+  const picked = [];
+  const show = () => {
+    const n = picked.length;
+    msg.textContent = n === 0 ? 'Tap the jobs you are tired of doing.' : n < 3 ? `${picked.join(', ')}. Pick ${3 - n} more.` : `${picked.join(', ')}. That is where we start.`;
+    send.hidden = n < 3;
+    send.href = 'mailto:hello@jonathanmunan.com?subject=' + encodeURIComponent('Smart Salons: my three hats') + '&body=' + encodeURIComponent('Hi! The three jobs I would hand off first: ' + picked.join(', ') + '.\n\nMy salon: ');
+    for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', picked.includes(b.textContent));
+  };
+  hats.forEach((h, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pill ' + tones[i % tones.length]; b.textContent = h;
+    b.onclick = () => {
+      const at = picked.indexOf(h);
+      if (at >= 0) picked.splice(at, 1); else { if (picked.length === 3) picked.shift(); picked.push(h); }
+      show();
+    };
+    box.append(b);
+  });
+  const keep = document.createElement('span');
+  keep.className = 'pill keep'; keep.textContent = 'Oh, and hair. You keep that one.';
+  box.append(keep);
+  show();
+}
+</script>
+</body>
+</html>
