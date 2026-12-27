@@ -169,7 +169,7 @@ footer{padding-block:28px 44px;display:flex;flex-wrap:wrap;gap:8px 34px;text-tra
  <label class="i f">Chairs<select id="ch"><option>Just me</option><option>2 to 5</option><option>6 to 10</option><option>11 or more</option></select></label>
  <label class="ck f"><input type="checkbox" id="p">We’d like to be a free pilot salon</label>
  <div hidden><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
- <div class="f"><button class="btn" id="go">Join the waitlist</button><p id="done" role="status" style="margin-top:14px;font-weight:500"></p><p style="margin-top:14px;font-size:.95rem">We’ll only email you about Smart Salons. The form is delivered by FormSubmit.</p></div>
+ <div class="f"><button class="btn" id="go">Join the waitlist</button><p id="done" role="status" style="margin-top:14px;font-weight:500"></p><p style="margin-top:14px;font-size:.95rem">This opens your email with your answers filled in. We’ll only write to you about Smart Salons.</p></div>
 </form></div></div>
 </main>
 <footer class="w m"><span>Smart Salons</span><span>Calgary, Alberta</span><span>Taught using Claude</span><span>© 2026</span></footer>
@@ -199,14 +199,12 @@ $('faq').innerHTML=[['Do I need to be good with computers?','No. If you can send
 // form
 const col=()=>{$('join').style.background=`var(--${document.querySelector('[name=topic]:checked').value})`};document.querySelectorAll('[name=topic]').forEach(r=>on(r,col));col();
 const TO='hello@jonathanmunan.com';
-$('form').onsubmit=async e=>{e.preventDefault();
- const d={Name:$('n').value.trim(),email:$('e').value.trim(),Salon:$('s').value.trim(),City:$('c').value.trim(),Chairs:$('ch').value,'Fix first':document.querySelector('[name=topic]:checked').parentNode.textContent.trim(),'Free pilot':$('p').checked?'Yes':'No'};
- const say=t=>$('done').textContent=t;$('go').disabled=true;say('Sending…');const slow=setTimeout(()=>say('Still sending. This can take a minute, so please keep this page open.'),5000);
- let ok=false;
- try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(75000),body:JSON.stringify({...d,_subject:'Smart Salons waitlist: '+d.Salon,_template:'table',_honey:$('hp').value})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(x){}
- clearTimeout(slow); $('go').disabled=false;
- if(ok){$('form').reset();col();say('You’re on the list. We’ll email you when the March date is set.')}
- else{say('That didn’t go through. ');const a=document.createElement('a');a.textContent='Email it to us instead';a.href='mailto:'+TO+'?subject='+encodeURIComponent('Smart Salons waitlist')+'&body='+encodeURIComponent(Object.entries(d).map(([k,v])=>(k==='email'?'Email':k)+': '+v).join('\n'));$('done').append(a,'.')}}}
+$('form').onsubmit=e=>{e.preventDefault();if($('hp').value)return;
+ const d={Name:$('n').value.trim(),Email:$('e').value.trim(),Salon:$('s').value.trim(),City:$('c').value.trim(),Chairs:$('ch').value,'Fix first':document.querySelector('[name=topic]:checked').parentNode.textContent.trim(),'Free pilot':$('p').checked?'Yes':'No'};
+ const link='mailto:'+TO+'?subject='+encodeURIComponent('Smart Salons waitlist: '+d.Salon)+'&body='+encodeURIComponent(Object.entries(d).map(([k,v])=>k+': '+v).join('\r\n'));
+ const a=document.createElement('a');a.href=link;a.textContent=TO;
+ $('done').replaceChildren('Your email should open with this filled in. Press send and you’re on the list. If nothing opened, write to ',a,'.');
+ location.href=link}}
 </script>
 </body>
 </html>
