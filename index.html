@@ -201,10 +201,10 @@ const col=()=>{$('join').style.background=`var(--${document.querySelector('[name
 const TO='hello@jonathanmunan.com';
 $('form').onsubmit=async e=>{e.preventDefault();
  const d={Name:$('n').value.trim(),email:$('e').value.trim(),Salon:$('s').value.trim(),City:$('c').value.trim(),Chairs:$('ch').value,'Fix first':document.querySelector('[name=topic]:checked').parentNode.textContent.trim(),'Free pilot':$('p').checked?'Yes':'No'};
- const say=t=>$('done').textContent=t;$('go').disabled=true;say('Sending…');
+ const say=t=>$('done').textContent=t;$('go').disabled=true;say('Sending…');const slow=setTimeout(()=>say('Still sending. This can take a minute, so please keep this page open.'),5000);
  let ok=false;
- try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({...d,_subject:'Smart Salons waitlist: '+d.Salon,_template:'table',_honey:$('hp').value})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(x){}
- $('go').disabled=false;
+ try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(75000),body:JSON.stringify({...d,_subject:'Smart Salons waitlist: '+d.Salon,_template:'table',_honey:$('hp').value})});const j=await r.json();ok=r.ok&&String(j.success)==='true'}catch(x){}
+ clearTimeout(slow); $('go').disabled=false;
  if(ok){$('form').reset();col();say('You’re on the list. We’ll email you when the March date is set.')}
  else{say('That didn’t go through. ');const a=document.createElement('a');a.textContent='Email it to us instead';a.href='mailto:'+TO+'?subject='+encodeURIComponent('Smart Salons waitlist')+'&body='+encodeURIComponent(Object.entries(d).map(([k,v])=>(k==='email'?'Email':k)+': '+v).join('\n'));$('done').append(a,'.')}}}
 </script>
