@@ -163,15 +163,14 @@ footer{padding-block:28px 44px;display:flex;flex-wrap:wrap;gap:8px 34px;text-tra
 
 <section id="questions"><div class="w two"><h2>Questions.</h2><div id="faq"></div></div></section>
 
-<div id="join"><div class="w two"><div><h2>Join the waitlist.</h2><p class="sub" style="font-size:1.3rem;margin-top:22px">You’ll hear the March date first. We’re also looking for three Calgary salons to try it free in January and February and tell us what they think.</p></div>
+<div id="join"><div class="w two"><div><h2>Join the waitlist.</h2><p class="sub" style="font-size:1.3rem;margin-top:22px">You’ll hear the first class date before anyone else.</p></div>
 <form id="form">
  <fieldset class="f"><legend>What would you fix first?</legend><div class="tp"><label><input type="radio" name="topic" id="r0" value="sky" checked>Inbox and booking</label><label><input type="radio" name="topic" id="r1" value="butter">Stock and margins</label><label><input type="radio" name="topic" id="r2" value="coral">Clients and retail</label></div></fieldset>
  <label class="i">Your name<input id="n" autocomplete="name" required></label><label class="i">Email<input id="e" type="email" autocomplete="email" required></label>
  <label class="i">Salon<input id="s" autocomplete="organization" required></label><label class="i">City<input id="c" value="Calgary" required></label>
  <label class="i f">Chairs<select id="ch"><option>Just me</option><option>2 to 5</option><option>6 to 10</option><option>11 or more</option></select></label>
- <label class="ck f"><input type="checkbox" id="p">We’d like to be a free pilot salon</label>
  <div hidden><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
- <div class="f"><button class="btn" id="go">Join the waitlist</button><p id="done" role="status" style="margin-top:14px;font-weight:500"></p><p style="margin-top:14px;font-size:.95rem">This opens your email with your answers filled in. We’ll only write to you about Smart Salons.</p></div>
+ <div class="f"><button class="btn" id="go">Join the waitlist</button><p id="done" role="status" style="margin-top:14px;font-weight:500"></p><p style="margin-top:14px;font-size:.95rem"><span id="how">This opens your email with your answers filled in. </span>We’ll only write to you about Smart Salons.</p></div>
 </form></div></div>
 </main>
 <footer class="w m"><span>Smart Salons</span><span>Calgary, Alberta</span><span>Taught using Claude</span><span>© 2026</span></footer>
@@ -201,12 +200,19 @@ $('faq').innerHTML=[['Do I need to be good with computers?','No. If you can send
 // form
 const col=()=>{$('join').style.background=`var(--${document.querySelector('[name=topic]:checked').value})`};document.querySelectorAll('[name=topic]').forEach(r=>on(r,col));col();
 const TO='hello@jonathanmunan.com';
-$('form').onsubmit=e=>{e.preventDefault();if($('hp').value)return;
- const d={Name:$('n').value.trim(),Email:$('e').value.trim(),Salon:$('s').value.trim(),City:$('c').value.trim(),Chairs:$('ch').value,'Fix first':document.querySelector('[name=topic]:checked').parentNode.textContent.trim(),'Free pilot':$('p').checked?'Yes':'No'};
- const link='mailto:'+TO+'?subject='+encodeURIComponent('Smart Salons waitlist: '+d.Salon)+'&body='+encodeURIComponent(Object.entries(d).map(([k,v])=>k+': '+v).join('\r\n'));
- const a=document.createElement('a');a.href=link;a.textContent=TO;
- $('done').replaceChildren('Your email should open with this filled in. Press send and you’re on the list. If nothing opened, write to ',a,'.');
- location.href=link}}
+// Web3Forms access key. It is public by design. While it is empty, the button opens an email instead.
+const KEY='';
+if(KEY)$('how').remove();
+$('form').onsubmit=async e=>{e.preventDefault();if($('hp').value)return;
+ const d={Name:$('n').value.trim(),Email:$('e').value.trim(),Salon:$('s').value.trim(),City:$('c').value.trim(),Chairs:$('ch').value,'Fix first':document.querySelector('[name=topic]:checked').parentNode.textContent.trim()};
+ const subject='Smart Salons waitlist: '+d.Salon,link='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(d).map(([k,v])=>k+': '+v).join('\r\n'));
+ const a=document.createElement('a');a.href=link;
+ if(!KEY){a.textContent=TO;$('done').replaceChildren('Your email should open with this filled in. Press send and you’re on the list. If nothing opened, write to ',a,'.');location.href=link;return}
+ $('go').disabled=true;$('done').textContent='Sending…';let ok=false;
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({access_key:KEY,subject,from_name:'Smart Salons waitlist',replyto:d.Email,...d})});ok=r.ok&&(await r.json()).success===true}catch(x){}
+ $('go').disabled=false;
+ if(ok){$('form').reset();col();$('done').textContent='You’re on the list. We’ll email you when the first date is set.'}
+ else{a.textContent='Email it to us instead';$('done').replaceChildren('That didn’t go through. ',a,'.')}}}
 </script>
 </body>
 </html>
