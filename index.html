@@ -203,7 +203,7 @@ $('form').onsubmit=async e=>{e.preventDefault();if($('hp').value)return;
  const d={Name:$('n').value.trim(),Email:$('e').value.trim(),Salon:$('s').value.trim(),City:$('c').value.trim(),Chairs:$('ch').value,'Fix first':document.querySelector('[name=topic]:checked').parentNode.textContent.trim()};
  const subject='Smart Salons waitlist: '+d.Salon,link='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(d).map(([k,v])=>k+': '+v).join('\r\n'));
  const a=document.createElement('a');a.href=link;
- if(!KEY){a.textContent=TO;$('done').replaceChildren('Your email should open with this filled in. Press send and you’re on the list. If nothing opened, write to ',a,'.');location.href=link;return}
+ if(!KEY){a.textContent='try again';$('done').replaceChildren('Your email should open with this filled in. Press send and you’re on the list. If nothing opened, ',a,'.');location.href=link;return}
  $('go').disabled=true;$('done').textContent='Sending…';let ok=false;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({access_key:KEY,subject,from_name:'Smart Salons waitlist',replyto:d.Email,...d})});ok=r.ok&&(await r.json()).success===true}catch(x){}
  $('go').disabled=false;
