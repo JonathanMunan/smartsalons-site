@@ -166,7 +166,7 @@ footer{padding-block:28px 44px;display:flex;flex-wrap:wrap;gap:8px 34px;text-tra
  <label class="i">Salon<input id="s" autocomplete="organization" required></label><label class="i">City<input id="c" value="Calgary" required></label>
  <label class="i f">Chairs<select id="ch"><option>Just me</option><option>2 to 5</option><option>6 to 10</option><option>11 or more</option></select></label>
  <div hidden><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
- <div class="f"><button class="btn" id="go">Join the waitlist</button><p id="done" role="status" style="margin-top:14px;font-weight:500"></p><p style="margin-top:14px;font-size:.95rem"><span id="how">This opens your email with your answers filled in. </span>We’ll only write to you about Smart Salons.</p></div>
+ <div class="f"><button class="btn" id="go">Join the waitlist</button><p id="done" role="status" style="margin-top:14px;font-weight:500"></p><p style="margin-top:14px;font-size:.95rem">We’ll only write to you about Smart Salons.</p></div>
 </form></div></div>
 </main>
 <footer class="w m"><span>Smart Salons</span><span>Calgary, Alberta</span><span>Taught using Claude</span><span>© 2026</span></footer>
@@ -195,20 +195,16 @@ $('sched').innerHTML=[['9:00','What’s still on your list at 9 pm?','Everyone n
 $('faq').innerHTML=[['Do I need to be good with computers?','No. If you can send a text, you can do this. We go one step at a time.'],['What do I bring?','A laptop, a charger and your phone. We’ll send setup steps before the day. The class is taught using Claude, and the paid plan is about US$20 a month.'],['Will it all be running when I leave?','You’ll leave with three routines you’ve tested and a plan to use one the next week. If you want the tools connected to your salon, that’s what setup is for.'],['Do I have to change my booking system?','No. Keep what you have.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 // form
 const col=()=>{$('join').style.background=`var(--${document.querySelector('[name=topic]:checked').value})`};document.querySelectorAll('[name=topic]').forEach(r=>on(r,col));col();
-const TO='hello@jonathanmunan.com';
-// Web3Forms access key. It is public by design. While it is empty, the button opens an email instead.
-const KEY='';
-if(KEY)$('how').remove();
+// Web3Forms access key. It is public by design.
+const KEY='6f8e6e9d-c022-403e-982d-0fa729e5e5f6';
 $('form').onsubmit=async e=>{e.preventDefault();if($('hp').value)return;
  const d={Name:$('n').value.trim(),Email:$('e').value.trim(),Salon:$('s').value.trim(),City:$('c').value.trim(),Chairs:$('ch').value,'Fix first':document.querySelector('[name=topic]:checked').parentNode.textContent.trim()};
- const subject='Smart Salons waitlist: '+d.Salon,link='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.entries(d).map(([k,v])=>k+': '+v).join('\r\n'));
- const a=document.createElement('a');a.href=link;
- if(!KEY){a.textContent='try again';$('done').replaceChildren('Your email should open with this filled in. Press send and you’re on the list. If nothing opened, ',a,'.');location.href=link;return}
+ const subject='Smart Salons waitlist: '+d.Salon;
  $('go').disabled=true;$('done').textContent='Sending…';let ok=false;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({access_key:KEY,subject,from_name:'Smart Salons waitlist',replyto:d.Email,...d})});ok=r.ok&&(await r.json()).success===true}catch(x){}
  $('go').disabled=false;
  if(ok){$('form').reset();col();$('done').textContent='You’re on the list. We’ll email you when the first date is set.'}
- else{a.textContent='Email it to us instead';$('done').replaceChildren('That didn’t go through. ',a,'.')}}}
+ else $('done').textContent='That didn’t go through. Please try again in a few minutes.'}}
 </script>
 </body>
 </html>
