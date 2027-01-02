@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How was the class? | Smart Salons</title>
+<meta name="description" content="A short survey for owners who took the Smart Salons class.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=5" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/touch-icon.png?v=5">
+<meta name="theme-color" content="#F7F6F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@400;500&family=Inter+Tight:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F7F6F0;--ink:#171717;--sky:#CDDFE9;--butter:#F7EBC6;--coral:#F9B5A1;--line:#17171766;
+--h:"Inter Tight","Helvetica Neue",Arial,sans-serif;--b:"DM Sans","Helvetica Neue",Arial,sans-serif;--m:"DM Mono",Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.4 var(--b)}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{max-width:640px;margin:0 auto;padding-inline:18px}
+.bar{padding-block:20px;border-bottom:1.5px solid var(--line);font:400 15px/1.4 var(--m);text-transform:uppercase}
+h1,h2{font-family:var(--h);font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.8rem,13vw,4.4rem);padding-top:34px}
+.sub{font-size:1.2rem;margin:14px 0 32px}
+form{display:grid;gap:12px;padding-bottom:48px}
+.q{padding:22px 18px 24px}
+.sky{background:var(--sky)}.butter{background:var(--butter)}.coral{background:var(--coral)}
+.t{display:block;padding:0;font:700 1.45rem/1.15 var(--h);letter-spacing:-.035em}
+.hint{margin-top:6px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opts label{position:relative;display:flex;align-items:center;min-height:50px;padding:12px 14px;border:1.5px solid var(--ink);line-height:1.2;cursor:pointer}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts label:has(:checked){background:var(--ink);color:var(--bg)}
+.opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.rate{grid-template-columns:repeat(5,1fr)}
+.rate label{justify-content:center;min-height:58px;font:700 1.45rem/1 var(--h)}
+.ends{display:flex;justify-content:space-between;margin-top:8px}
+textarea,input[type=text]{display:block;width:100%;margin-top:14px;padding:13px 14px;background:var(--bg);border:1.5px solid var(--ink);border-radius:0;appearance:none}
+textarea{min-height:112px;resize:vertical}
+.ck{display:flex;gap:13px;align-items:flex-start;margin-top:16px;font-weight:500;cursor:pointer}
+.ck input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer}
+.ck input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23F7F6F0' stroke-width='2.6'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center/100%}
+#names{margin-top:20px}#names label{display:block;font-weight:500}#names label+label{margin-top:16px}
+#names input{margin-top:7px}
+.btn{display:inline-block;width:100%;margin-top:10px;border:0;border-radius:0;background:var(--ink);color:var(--bg);font-weight:500;text-align:center;text-decoration:none;padding:19px 26px;cursor:pointer;line-height:1.2}
+.btn:disabled{opacity:.5;cursor:default}
+#msg{font-weight:500}#msg:empty{display:none}
+#thanks{padding-block:44px 64px}#thanks h1{padding:0}#thanks:focus{outline:0}
+</style>
+</head>
+<body>
+<header class="w"><div class="bar">Smart Salons</div></header>
+<main class="w">
+<div id="survey">
+<h1>How was the class?</h1>
+<p class="sub">It takes about a minute. Only the first question needs an answer.</p>
+<form id="form">
+ <fieldset class="q sky"><legend class="t" style="float:left;width:100%">How was your day with us?</legend><div style="clear:both"></div>
+  <div class="opts rate"><label><input type="radio" name="rating" value="1" aria-label="1, not for me" required>1</label><label><input type="radio" name="rating" value="2">2</label><label><input type="radio" name="rating" value="3">3</label><label><input type="radio" name="rating" value="4">4</label><label><input type="radio" name="rating" value="5" aria-label="5, loved it">5</label></div>
+  <div class="ends" aria-hidden="true"><span>Not for me</span><span>Loved it</span></div></fieldset>
+ <fieldset class="q butter"><legend class="t" style="float:left;width:100%">What will help you most?</legend><div style="clear:both"></div>
+  <p class="hint">Pick as many as you like.</p>
+  <div class="opts"><label><input type="checkbox" name="helps" value="Customer service">Customer service</label><label><input type="checkbox" name="helps" value="Inventory manager">Inventory manager</label><label><input type="checkbox" name="helps" value="Smart booking and pricing">Smart booking and pricing</label><label><input type="checkbox" name="helps" value="Claude Code">Claude Code</label></div></fieldset>
+ <div class="q coral"><label class="t" for="words">What would you tell another salon owner about today?</label>
+  <textarea id="words" maxlength="1500"></textarea>
+  <label class="ck"><input type="checkbox" id="share"><span>Yes, you can share this answer and my rating on social media and your website.</span></label>
+  <div id="names" hidden><p>Add your name if you’d like it shown. Leave it blank and we’ll share your words without a name.</p>
+   <label style="margin-top:16px">Your name<input type="text" id="name" autocomplete="name" maxlength="100"></label><label>Salon<input type="text" id="salon" autocomplete="organization" maxlength="100"></label></div></div>
+ <div class="q sky"><label class="t" for="better">What could we do better?</label>
+  <p class="hint">This one stays between us. We won’t post it.</p>
+  <textarea id="better" maxlength="1500"></textarea></div>
+ <div hidden><label>Leave this empty<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+ <button class="btn" id="go">Send</button>
+ <p id="msg" role="status"></p>
+</form>
+</div>
+<div id="thanks" tabindex="-1" hidden><h1>Thank you.</h1><p class="sub">We read every one of these. We’re always here to help you.</p><a class="btn" href="/">Go to smartsalons.ca</a></div>
+</main>
+<script>
+{const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
+// Same Web3Forms access key as the waitlist form. It is public by design.
+const KEY='6f8e6e9d-c022-403e-982d-0fa729e5e5f6';
+$('share').onchange=()=>{$('names').hidden=!$('share').checked};
+const post=body=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body});
+$('form').onsubmit=async e=>{e.preventDefault();if($('hp').value)return;
+ const rating=document.querySelector('[name=rating]:checked').value,share=$('share').checked;
+ const d={Rating:rating+' out of 5','Helps most':[...document.querySelectorAll('[name=helps]:checked')].map(x=>x.value).join(', ')||'(blank)',
+  'OK to share':share?'YES, the rating and the next answer only':'NO, do not post','Would tell another owner':v('words')||'(blank)',
+  'Show this name':share?[v('name'),v('salon')].filter(Boolean).join(', ')||'No name, share without one':'Not asked','Could do better (private, never post)':v('better')||'(blank)'};
+ const body=JSON.stringify({access_key:KEY,subject:`Class feedback: ${rating} out of 5, ${share?'OK to share':'do not share'}`,from_name:'Smart Salons class survey',...d});
+ $('go').disabled=true;$('msg').textContent='Sending…';let ok=false;
+ try{const r=await post(body);ok=r.ok&&(await r.json()).success===true}catch(x){}
+ $('go').disabled=false;
+ if(ok){$('survey').hidden=true;$('thanks').hidden=false;scrollTo(0,0);$('thanks').focus()}
+ // Web3Forms blocks an address for up to an hour when many forms arrive from it at once, and a class shares one wifi address.
+ else $('msg').textContent='That didn’t go through. Your answers are still here. Turn off your phone’s wifi and tap Send again.'}}
+</script>
+</body>
+</html>
