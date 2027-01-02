@@ -120,12 +120,12 @@ footer{padding-block:28px 44px;display:flex;flex-wrap:wrap;gap:8px 34px;text-tra
 <a class="btn" href="#join">Join the waitlist</a></div>
 <div class="p3">
  <a class="sky" href="#inbox"><span class="m">Inbox and booking</span><h3>An opening comes up at 2 pm.</h3><p>AI drafts a note for the waitlist. You decide who gets it and check the tone before sending.</p><span class="m go">Try it&nbsp; /</span></a>
- <a class="butter" href="#stock"><span class="m">Stock and margins</span><h3>Your supplier raised a price in March.</h3><p>AI compares the new cost to your shelf price. You decide what to reprice, keep or stop carrying.</p><span class="m go">Try it&nbsp; /</span></a>
+ <a class="butter" href="#stock"><span class="m">Stock and margins</span><h3>Your supplier raised a price in March.</h3><p>AI compares the new cost to your shelf price. You decide which price to update, what to keep and what to remove from inventory.</p><span class="m go">Try it&nbsp; /</span></a>
  <a class="coral" href="#client"><span class="m">Clients and retail</span><h3>“What was that oil you used?”</h3><p>AI drafts the reply from your product list. You pick the right bottle and press send.</p><span class="m go">Try it&nbsp; /</span></a>
 </div></header>
 
 <main>
-<section><div class="w head"><h2>AI writes the draft and you decide.</h2><p class="sub">These are the three things you build in class. Have a go at each one. The salon and the people are made up.</p></div>
+<section><div class="w head"><h2>These are the three things you’ll build in class, alongside us.</h2><p class="sub">Just bring yourself and your laptop, and leave with your very own AI assistant.</p></div>
 
 <div class="sky" id="inbox"><div class="w dec"><div><span class="m">Inbox and booking</span><h2>An opening comes up at 2 pm.</h2><p class="d">You’re halfway through a balayage. Someone cancels, and you know there are people who’d take the spot. You don’t have a hand free to work out who.</p>
  <ul class="g"><li>Sort messages by what needs you first</li><li>Draft replies that sound like you</li><li>Find a gap that fits how you book</li></ul></div>
@@ -181,7 +181,7 @@ const inbox=()=>{const s=W.filter((w,i)=>$('w'+i).checked);[...$('tone').childre
 on($('who'),inbox);$('tone').onclick=e=>{const b=e.target.closest('button');if(b){tone=b.textContent;inbox()}};
 $('send').onclick=()=>{$('sent').textContent='Ready to send, because you said so.'};inbox();
 // stock
-const P=[['Finishing oil',40,20,28],['Bond mask',52,26,27],['Dry shampoo',30,15,21]],A=['Reprice','Keep','Stop carrying'],pc=(s,c)=>Math.round((s-c)/s*100);let ch=[0,1,null];
+const P=[['Finishing oil',40,20,28],['Bond mask',52,26,27],['Dry shampoo',30,15,21]],A=['Update price','Keep','Remove from inventory'],pc=(s,c)=>Math.round((s-c)/s*100);let ch=[0,1,null];
 $('items').innerHTML=P.map((p,i)=>`<div class="item"><b>${p[0]}</b><span>$${p[1]} shelf</span><span>$${p[2]} to $${p[3]} cost</span><span>${pc(p[1],p[2])}% to ${pc(p[1],p[3])}% margin</span><div class="chips" role="group" aria-label="${p[0]}" data-i="${i}">${A.map(a=>`<button type="button">${a}</button>`).join('')}</div></div>`).join('');
 const stock=()=>{document.querySelectorAll('[data-i]').forEach(g=>[...g.children].forEach((b,k)=>b.setAttribute('aria-pressed',ch[g.dataset.i]===k)));const left=ch.filter(c=>c===null).length;$('save').disabled=!!left;$('saved').textContent=left?`${left===1?'One product':left+' products'} left to decide.`:ch[0]===0?'To get the oil back to 50%, the shelf price would be $56.':'All decided.'};
 $('items').onclick=e=>{const b=e.target.closest('button');if(b){const g=b.parentNode;ch[g.dataset.i]=[...g.children].indexOf(b);stock()}};$('save').onclick=()=>{$('saved').textContent='Saved. You change the prices when you’re ready.'};stock();
